@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello Fuddi 💗</title>
+  <style>
+    body{margin:0;font-family:Arial,sans-serif;background:#000;color:#fff;text-align:center}
+    .intro,.slideshow,.end{display:none;padding:20px}
+    .active{display:block}
+    img{max-width:90%;max-height:80vh;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+    button{padding:10px 20px;font-size:16px;border:none;border-radius:8px;background:#ff4d6d;color:white;margin-top:20px}
+  </style>
+</head>
+<body>
+
+<div class="intro active">
+  <h1>Hello fuddi 😊☺</h1>
+  <p>First smile</p>
+  <button onclick="startSlideshow()">Open</button>
+</div>
+
+<div class="slideshow">
+  <img id="slide" src="/assets/images/1000018503.jpg" alt="Slide" />
+</div>
+
+<div class="end">
+  <h2>✨ This will be my ब्योली ✨</h2>
+</div>
+
+<audio id="bg-music" src="/assets/audio/song.m4a"></audio>
+
+<script>
+  const slides = [
+    "/assets/images/1000018503.jpg",
+    "/assets/images/1000018505.jpg",
+    "/assets/images/1000018504.jpg",
+    "/assets/images/1000016396.jpg",
+    "/assets/images/1000018499.jpg",
+    "/assets/images/1000018501.jpg",
+    "/assets/images/1000018502.jpg",
+    "/assets/images/1000018500.jpg",
+    "/assets/images/1000016400.jpg"
+  ];
+  let index = 0;
+
+  function startSlideshow(){
+    document.querySelector('.intro').classList.remove('active');
+    document.querySelector('.slideshow').classList.add('active');
+    document.getElementById('bg-music').play();
+    showSlide();
+  }
+
+  function showSlide(){
+    if(index < slides.length){
+      document.getElementById('slide').src = slides[index];
+      index++;
+      setTimeout(showSlide, 4000);
+    } else {
+      document.querySelector('.slideshow').classList.remove('active');
+      document.querySelector('.end').classList.add('active');
+    }
+  }
+</script>
+
+</body>
+</html>
